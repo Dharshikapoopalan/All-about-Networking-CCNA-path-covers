@@ -104,5 +104,26 @@ Local Area Networks (LANs)
   - The purpose of this is to allow devices to synchronize their receiver clocks. To make sure they are ready to receive the rest of the frame and the data inside. 
 
     **SFD(Start Frame Delimeter)**
+  
+  - 'Start Frame Delimiter' Length: 1 byte (8 bits)
+  - Bit pattern is (10101011)
+  - It indicates the end of the preamble and the beginning of the rest of the frame.
 
+    **Destination and Source MAC addresses**
+    
+  - Indicate the devices sending and receiving the frame.
+  - Consists of the destination and source MAC addresses
+  - MAC -> Media Access Control
+  - MAC address is 6 bytes (48 bits) address of the physical device. This is separate from a logical address, which is an IP address; MAC addresses are assigned to the device when it is made(can be called a **Burned-in address**)
+
+   **Type or Length**
+  
+  - 2 bytes(16 bits) field.
+  - Used to represent either the type of encapsulated packet or the length of the encapsulated packet.
+  - A value of 1500 or less in this field indicates the LENGTH of the encapsulated packet (in bytes)
+  - For example, if the value of this field is 1400, it means that the encapsulated packet is 1400 bytes in length.
+
+  - A value of 1536 or greater in this field indicates the TYPE of the encapsulated packet (Usually IPv4 or IPv6), and the length is determined via other methods.
+  - IPv4 = 0x0800 (hexadecimal - 2048 in decimal).
+  - IPv6 = 0x86DD (hexadecimal - 34525 in decimal).
                                                                                                               
