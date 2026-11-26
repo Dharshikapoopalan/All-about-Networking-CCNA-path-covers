@@ -127,3 +127,40 @@ Local Area Networks (LANs)
   - IPv4 = 0x0800 (hexadecimal - 2048 in decimal).
   - IPv6 = 0x86DD (hexadecimal - 34525 in decimal).
                                                                                                               
+
+    **Ethernet Frame**
+<img width="1023" height="324" alt="image" src="https://github.com/user-attachments/assets/850535a9-d4d8-4bdf-b3e6-6a07817b5fdf" />
+  
+    **Frame Check Sequence**
+  
+  - 4 bytes (32 bits) in length.
+  - Purpose: Detects corrupted data by running a "CRC" algorithm over the received data.
+  - CRC -> Cyclic Redundancy Check (Cyclic codes and fact of these 4 bytes at the end of the message enlarge the message without adding any new information so they are redundant. Checks or very data for errors.)
+
+    **Media Access Control Address**
+
+    - 6 bytes (48 bits) physical address assigned to the device when it is made. Can be called the Burned-in Address (BIA)
+    - Is globally unique.
+    - The first 3 bytes are the OUI (Organizationally Unique Identifier), which is assigned to the company making the device.
+    - The last 3 bytes are unique to the device itself.
+    - MAC addresses are written as 12 hexadecimal characters.
+
+    Hexa Decimal 
+
+      - Uses 16 possible digits
+
+<img width="1090" height="198" alt="image" src="https://github.com/user-attachments/assets/20763255-d10c-4867-bf4c-c8111995ad9f" />
+
+      - Formats of writing MAC addresses: **AAAA.AA00.0001 / AA.AA.AA.00.00.01**
+
+      
+
+
+
+
+
+
+
+
+
+
