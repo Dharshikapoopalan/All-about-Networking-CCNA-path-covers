@@ -131,7 +131,7 @@ Local Area Networks (LANs)
     **Ethernet Frame**
 <img width="1023" height="324" alt="image" src="https://github.com/user-attachments/assets/850535a9-d4d8-4bdf-b3e6-6a07817b5fdf" />
   
-    **Frame Check Sequence**
+**Frame Check Sequence**
   
   - 4 bytes (32 bits) in length.
   - Purpose: Detects corrupted data by running a "CRC" algorithm over the received data.
