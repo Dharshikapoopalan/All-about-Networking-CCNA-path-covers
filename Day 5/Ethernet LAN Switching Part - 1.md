@@ -153,14 +153,69 @@ Local Area Networks (LANs)
 
       - Formats of writing MAC addresses: **AAAA.AA00.0001 / AA.AA.AA.00.00.01**
 
-      
+<img width="1014" height="415" alt="image" src="https://github.com/user-attachments/assets/305ee1a4-16df-4ff7-90ec-7fa34ad55e73" />
 
+  - Each MAC address is a series of 12 hexadecimal digits. Separated by periods.
+    
+  - **Unicast Frame: A frame destined for a single target.**
+    
+  - PC1 sends the frame through its network interface card, which is connected to SW1, and SW1 receives the frame.
+  - After the switch receives the frame, it looks at the source MAC address field of the frame and then uses that information to learn where PC1 is. As we can see, it adds AAAA.AA00.0001 to its MAC address table. And it associates that MAC address with its F 0/1 interface.
 
+  - Dynamic MAC address -> Because it wasn't manually configured on the switch, the switch learned it itself.
+  - Every switch will keep a MAC address table like this, and they fill the MAC address table dynamically by looking at the source MAC address of the frames it receives.
+  - **** Since SW1 received a frame from Source MAC address AAAA.AA00.0001 on its F0/1 interface, it knows it can reach that MAC address on that interface and adds it to the MAC address table.
 
+  - This is how switches dynamically learn where each device on the network is, by looking at the source MAC address of the frame.
 
+  - A problem: Now SW1 doesn't know the destination of the frame AAAA.AA00.0003
 
+  - **Unknown unicast frame - > A frame for which the switch doesn't have an entry in its MAC address table**
+  - Because the switch doesn't know how to reach the destination, it has only one option.
+  - That is to **FLOOD** the frame.
+  - **Unknown unicast frame -> FLOOD**
+  - Flood means to forward the frame out of all of its interfaces, except the one it received the packet on.
 
+  - SW1 copies the frame & sends it out its F0/2 & F0/3 interfaces.
+  - It doesn't send it out of its F0/1 interface, because that is the interface it received the frame on.
+  - Well, PC2 ignores the packet because the destination MAC address doesn't match its own MAC address; it simply drops the packet.
+  - PC3, however, receives the packet and  then processes it normally, up the OSI stack. However, unless PC2 sends some kind of reply, it stops there.
+  - SW1 never receives a packet from PC3, so it can't learn PC3's MAC address and use it to populate the MAC address table.
+  - So let's say PC1 sends another frame to PC3 once again; it's received by SW1, and it already knows PC1's MAC address, so it doesn't have to add it to the MAC address table again.
 
+  - However, it still doesn't know where PC3 is, so it once again floods the frame. PC2 drops the frame, and PC3 receives it and processes it normally.
+  - Now let's say PC3 then wants to send some data to PC1, maybe a reply to what PC1 sent to PC3.
+  - Notice the destination and source addresses of the frame will be reversed.
+  - PC3 sends the frame out of its network interface, and SW1 receives it.
+  - SW1 looks at the source MAC address of the frame, and then adds it to its MAC address table, associating it with the F0/3 interface.
+    
+<img width="1095" height="409" alt="image" src="https://github.com/user-attachments/assets/627869e4-4e78-4755-a769-184b0ed13255" />
 
+  - This time, however, it doesn't flood the frame. This is known as a **KNOWN UNICAST FRAME** because the destination is already in its MAC address table.
+  - Whereas **UNKNOWN UNICAST FRAMES** are flooded, known unicast frames are simply forwarded to the destination.
+  - PC1 then processes the frame up the OSI stack, through the de-encapsulation process.
+  - On Cisco switches, dynamic MAC addresses are removed from the MAC address table after 5 minutes of inactivity.
+  - So if PC1 didn't send any traffic for over 5 minutes, SW1 would remove the MAC address. To clean out the MAC address table, of course, if PC1 sent traffic again, SW1 would dynamically learn its MAC address again.  
 
+<img width="1098" height="390" alt="image" src="https://github.com/user-attachments/assets/9208b0cb-a3a7-49dd-9b01-1d48a811ec04" />
 
+ - Now SW1 has learned that PC1 can be reached via its F0/1 interface, but it still doesn't know where PC3 is.
+
+ - An unknown unicast frame switch floods the unknown unicast frame except the one it received the frame from. In this case, it will flood the frame out of F0/2 & F0/3, but not F0/1 because it received the frame on F0/1.
+ - PC2 drops the frame because the destination MAC address doesn't match its own MAC address.
+ - Now, what will SW2 do? Well, the exact same rules apply. Just like switch 1 did, it uses the source MAC address field of the frame to dynamically learn PC1's MAC address and the interface it can use to reach PC1.
+
+ - Note that unlike on SW1, PC1 is not actually directly connected to SW2 and enters its own MAC address table.
+ - However, this is the interface that SW2 will use to reach PC1.
+ - That's the meaning of the interface in the MAC address table means; it doesn't mean the device is directly connected to this interface.
+
+ - Now SW2 received a unicast frame; that is, a frame destined for a single device. But it doesn't know how to reach that device because it is not in its MAC address table.
+
+ - One last time, this kind of frame is called an UNKNOWN UNICAST FRAME = FLOOD; it floods it except where the frame is received.
+
+ - It received the frame on F0/3, so it won't be flooded out of that interface, but it will be sent out of all other interfaces, F0/1 & F0/2 in this case.
+
+ - PC4 drops the frame because the destination MAC address doesn't match its own.
+ - PC3 receives the frame because the destination MAC address matches its own MAC address.
+ - PC3 is going to send a reply back to PC1.
+ - PC3 sends the frame out of its network interface & it is received by SW2. With the source address, it learns the Destination. 
