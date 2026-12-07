@@ -32,6 +32,8 @@ For example: If PC1 wants to send data to PC3.
 
     **ARP (Address Resolution Protocol)**
 
+    <img width="926" height="468" alt="image" src="https://github.com/user-attachments/assets/36d46d51-e3d6-4c9d-9381-88261acda93a" />
+
     - ARP is used to discover the Layer 2 address (MAC address of a known Layer 3 address (IP address)).
     - For example, in our example here, PC1 knows PC3's Layer 3 address, 192.168.1.3, but it doesn't know the Layer 2 address, its MAC address, yet.
     - The ARP process consists of two messages:
@@ -40,7 +42,7 @@ For example: If PC1 wants to send data to PC3.
         - In our example, PC1 would send the ARP request, and PC3 would send the ARP reply.
      
     - An ARP request is sent as a broadcast Ethernet frame. (Broadcast - sent to all hosts on the network).
-    - Because the layer 2 address of the destination. the host is unknown, it broadcasts the request and waits for a reply from the correct device.
+    - Because the Layer 2 address of the destination host is unknown, it broadcasts the request and waits for a reply from the correct device.
    
     - An ARP reply is a Unicast: sent only to one host (the host that sent the request).
     - 
