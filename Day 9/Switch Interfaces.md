@@ -17,7 +17,7 @@ Things we will cover
       - Autonegotiation: Which allows two devices to negotiate speed and duplex settings without us having to manually configure them.
   - Interface status.
   - Interface counters & errors.
-      - Cisco devices keep various counters regarding the traffic that passes through them.  (Such as how many errors have occured).
+      - Cisco devices keep various counters regarding the traffic that passes through them.  (Such as how many errors have occurred).
    
 <img width="609" height="387" alt="image" src="https://github.com/user-attachments/assets/4a4d6015-466d-4252-8667-cda98064e11b" />
 
@@ -26,3 +26,17 @@ Things we will cover
   - The switch, on the other hand, has 4 SFP interfaces, plus forty-eight RJ45 interfaces.
   - This is because switches are used to connect end hosts.
   - This Catalyst switch might have 48 PCs connected to the RJ45 ports, and then connect to a router with the SFP fiber optic ports. 
+
+**Network Topology**
+
+  <img width="799" height="456" alt="image" src="https://github.com/user-attachments/assets/6e9d8f5b-2d25-49be-b637-a2c9e28d67b0" />
+
+  - What is the Netmask of the Network address here?
+  - Maximum number of hosts in the network:
+  - Network broadcast address:
+  - First usable address of the network:
+  - Last usable address of the network:
+
+  <img width="911" height="390" alt="image" src="https://github.com/user-attachments/assets/a5910161-5b90-453a-81ff-2badcafd7b32" />
+
+  
