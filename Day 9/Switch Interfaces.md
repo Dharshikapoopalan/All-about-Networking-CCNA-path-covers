@@ -39,4 +39,18 @@ Things we will cover
 
   <img width="911" height="390" alt="image" src="https://github.com/user-attachments/assets/a5910161-5b90-453a-81ff-2badcafd7b32" />
 
-  
+    - We haven't done any configuration yet.
+    - We can see the difference between Cisco routers and switches. 
+    - Router interfaces are administratively disabled by default, meaning they have a 'shutdown' command applied.
+    - Switch interfaces, however, are different. 
+    - They don't have the shutdown command applied, so if we connect them to another device, they will usually be in the up/up state with no configuration required. 
+    - Now the IP addresses are unassigned, and it will remain that way because these are Layer 2 switch ports; they don't need an IP address. 
+    - The concept of MULTILAYER SWITCHING, where you actually DO assign IP addresses to switches, we will discuss in a future lesson. 
+    - When we take a look at the other interfaces, keep in mind we are ignoring VLAN 1 here in this session. 
+    - These other interfaces are not connected to any other devices, so their status is down/down. 
+
+  - down/down is different from administratively down/down. This is because of the shutdown command. 
+  <img width="909" height="390" alt="image" src="https://github.com/user-attachments/assets/6c4f039b-ac40-4478-b4a4-5ea13e6264ca" />
+
+  <img width="859" height="196" alt="image" src="https://github.com/user-attachments/assets/9444435d-f5de-4bf2-8707-0907f052adca" />
+
