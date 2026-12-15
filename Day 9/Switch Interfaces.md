@@ -54,3 +54,17 @@ Things we will cover
 
   <img width="859" height="196" alt="image" src="https://github.com/user-attachments/assets/9444435d-f5de-4bf2-8707-0907f052adca" />
 
+  **Show interfaces status**
+
+  <img width="911" height="331" alt="image" src="https://github.com/user-attachments/assets/131174cb-66f0-4b11-85d3-0e75e13c033f" />
+
+Let's look at each output field. 
+
+- First, the **Port** field: Lists each interface.
+- Next, the **Name** field: This is the description of the interface. We will configure descriptions on these interfaces and we will see that it appears here.
+- Next is the **Status** field: As we see, this is different than the status field of show ip interface brief. The four connected interfaces show a status of **connected**, and the unconnected interfaces show a status of **notconnect**. There are other possible statuses; we will cover them as they come up in the future.
+- Next is the **VLAN** field: Used to divide LANs into smaller LANs. As we can see, the default VLAN is 1. The only one that does not show a VLAN of 1 is F0/2, which shows trunk. (The fact that the interface connected to the other switch, SW2, is a trunk interface)
+- Next is the **Duplex** field: Which indicates whether the device is capable of both sending and receiving data at the same time, which is known as full-duplex, or if it's not, which is called half-duplex. Duplex is auto by default on Cisco switches, meaning it will negotiate with the neighboring device and use full-duplex if possible. (Notice that all of the unconnected interfaces have a duplex of auto, and the connected interfaces have a duplex of **a-full**; well, the a stands for auto, and it means that it automatically negotiated a duplex of auto with the neighboring device)
+- Next is the **Speed** field: which is also auto by default. (These are FastEthernet interfaces, so they are capable of speeds up to 100 megabits per second; However, they are also capable of operating at 10 megabits per second). (Auto means they can negotiate with the device they are connected to and use the fastest speed both devices are capable of) This time we see **a-100**, meaning a speed of 100 megabits per second was auto-negotiated with the neighboring device)
+- **Type** field:  These are all RJ-45 interfaces for copper UTP cables, but if they were small form-factor pluggable, or SFP, modules. In this case, we see 10/100 BASE-TX, the 10/100 of course referring to the speeds at which these interfaces can operate.  
+
