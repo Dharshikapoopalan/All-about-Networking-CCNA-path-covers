@@ -33,6 +33,7 @@ c) show ip interface brief
 d) show interfaces errors
 
 **Question 4**
+
 Which are examples of errors that might occur on a network interface?
 
 a) Runts, Giants, Broadcasts
