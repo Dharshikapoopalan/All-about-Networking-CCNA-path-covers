@@ -121,3 +121,113 @@ Before looking at autonegotiation, we want to learn full & half duplex.
 
 **So we may be wondering where half-duplex is used.**
 
+**LAN Hubs**
+
+<img width="837" height="419" alt="image" src="https://github.com/user-attachments/assets/8a90d2e1-0909-482b-9380-cbdd2266a99d" />
+
+Well, in modern-day networks, almost nowhere.
+
+- But to understand half-duplex, let us introduce ourselves to an old type of network device which was around before the network switch.
+- The hub is very similar to a switch; in fact, it is simply a repeater.
+- Any frame it receives, it floods as a switch does with a broadcast or unknown unicast frame.
+- For example, if PC1 wants to send a frame to PC2, it will send the frame out of its network interface, and after the hub receives it, it will repeat the frame out of its other interfaces to PC2 & PC3.
+- PC3 will recognize that the destination MAC address is not its own and ignore the frame, and PC2 will receive it normally.
+- Now, what if two PCs try to send frames at the same time?
+
+<img width="799" height="415" alt="image" src="https://github.com/user-attachments/assets/a5a86bb9-60b8-4af5-a12f-4041bf68291f" />
+
+- In this case, PC1 is trying to send a frame to PC2, and PC3 is trying to send a frame to PC1.
+  
+- They both send the frames from their network interfaces, and this is where a problem occurs. The hub won't send one first and then send the other after; it simply tries to flood both at the same time, and this will result in a collision on the interface, and PC2 won't receive either frame intact.
+
+- All devices connected to a hub are part of what's called a collision domain.
+- The frames they send could collide with frames any of the other devices connected to the hub send.
+- To deal with collisions in a half-duplex situation like this, Ethernet devices use a mechanism called 'CSMA/CD'.
+
+**CSMA/CD**
+
+- **C**arrier **S**ense **M**ultiple **A**ccess with **C**ollision **D**etection.
+- It describes how devices avoid collisions in a half-duplex situation, and how they react if collisions do occur.
+- It works like this.
+- Before sending frames, devices 'listen' to the collision domain until they detect that other devices are not sending frames.
+
+- If a collision does occur, the device sends a jamming signal to inform the other devices that a collision happened. (Which can still happen because of bad timing and such)
+- Each device will wait a random period of time before sending frames again.
+
+- The process repeats, with each device listening to check if other devices are sending frames before sending its own frames.
+
+- Now that process works, and it was how networks operated for a long time.
+- But switches are more sophisticated than hubs.
+- Hubs are simple repeaters that operate at layer 1, repeating whatever signals they receive.
+
+- Switches operate at layer 2, using layer 2 addressing MAC addresses to send frames to specific hosts.
+- They also won't try to send two frames to the same host at once.
+- So this network, which was one collision domain when connected to a hub, is now 1,2,3 collison domains.
+
+**Collision Domains**
+
+<img width="834" height="427" alt="image" src="https://github.com/user-attachments/assets/5405eb0e-8b1c-4ff3-a188-044562795f2b" />
+
+- Because of the improved functionality of switches over hubs, these devices can now operate in full duplex, meaning they don't have to worry about whether or not other devices are sending data at the same time. 
+
+- They can send data freely. Although problems like collisions still do occur, they are rare and usually are a sign of a problem, like a misconfiguration, rather than a regular occurrence like in a half-duplex network.
+
+**Review: Full/Half Duplex**
+
+Half Duplex: The device cannot send and receive data at the same time. If it is receiving a frame, it must wait before sending a frame. 
+  - Devices attached to a hub must operate in half duplex.
+
+In modern networks, we probably won't use a hub, but it is still possible.
+
+Full Duplex: The devices can send and receive data at the same time. They do not have to wait. 
+  - Devices attached to a switch can operate in full duplex.
+
+Now that we know what duplex is, let us talk about speed and duplex auto-negotiation on interfaces; this applies to both routers and switches. 
+
+**Speed/Duplex Auto-negotiation**
+
+Interfaces that can run at different speeds (10/100 or 10/100/1000) have default settings of **speed auto** and **duplex auto**. 
+
+- Interfaces 'advertise' their capabilities to the neighboring device, and they negotiate the best speed and duplex settings they are both capable of.
+
+- So let's look at an example. 
+
+<img width="615" height="256" alt="image" src="https://github.com/user-attachments/assets/83e0f619-a7dd-4814-ae2d-73d47363835e" />
+
+<img width="852" height="257" alt="image" src="https://github.com/user-attachments/assets/6ec2e609-68e1-46f3-9947-e5da9910c371" />
+
+Here is a small network: a switch with three PCs connected.
+
+- Connected to G0/1 is a PC with a regular Ethernet interface.
+- Connected to G0/2 is a PC with a FastEthernet interface.
+- Connected to G0/3 is a PC with a GigabitEthernet interface.
+
+- As we know, an Ethernet interface can run at 10 megabits per second; a FastEthernet interface can run at 10 or 100 megabits per second; a GigabitEthernet interface can run at 10 or 100 or 1000 Gigabits per second.
+
+- G 0/1 and the PC will negotiate to a speed of 10 megabits per second and full duplex.
+- G 0/2 and the PC will negotiate to a speed of 100 and full duplex. 
+- G 0/3 and the PC will negotiate to a speed of 1000 and full duplex.
+
+<img width="833" height="257" alt="image" src="https://github.com/user-attachments/assets/76f01c74-a7ec-4d8e-b36f-b9c471cba523" />
+
+The PCs are all able to use the max speed of their network interfaces, and the switch adjusts the speeds of its interfaces to match. 
+In a network like this with all PCs and switches, there is no reason to use half-duplex, so they all negotiate to use full-duplex. 
+
+Let's consider another situation. 
+
+What if autonegotiation is disabled on the device connected to the switch?
+
+So, the switch is trying to autonegotiate, but the other devices don't respond. 
+This is how the switch will respond.
+
+**Speed** : The switch will try to sense the speed that the other device is operating at. If it fails to sense the speed, it will use the slowest supported speed. (10 Mbps on a 10/100/1000 interface)
+
+**Duplex**: If the speed is 10 or 100 Mbps, the switch will use half duplex. If the speed is 1000 Mbps or greater, use full duplex.
+
+Let's see how this works. 
+
+<img width="925" height="441" alt="image" src="https://github.com/user-attachments/assets/130fda8b-1ca2-4515-9859-6ecbc34b7bc5" />
+
+
+
+
