@@ -220,7 +220,7 @@ What if autonegotiation is disabled on the device connected to the switch?
 So, the switch is trying to autonegotiate, but the other devices don't respond. 
 This is how the switch will respond.
 
-**Speed** : The switch will try to sense the speed that the other device is operating at. If it fails to sense the speed, it will use the slowest supported speed. (10 Mbps on a 10/100/1000 interface)
+**Speed**: The switch will try to sense the speed that the other device is operating at. If it fails to sense the speed, it will use the slowest supported speed. (10 Mbps on a 10/100/1000 interface)
 
 **Duplex**: If the speed is 10 or 100 Mbps, the switch will use half duplex. If the speed is 1000 Mbps or greater, use full duplex.
 
@@ -228,6 +228,44 @@ Let's see how this works.
 
 <img width="925" height="441" alt="image" src="https://github.com/user-attachments/assets/130fda8b-1ca2-4515-9859-6ecbc34b7bc5" />
 
+- In this case, only the switch is using auto-negotiation, and three PCs have manual, fixed speed and duplex settings. We will also assume that the switch successfully detects the speed that the PCs are using.
 
+- PC1 has a speed of 10 Mbps, so the switch detects that and sets its speed to the same. 
+- Because its speed is 10 Mbps, it sets its speed to half-duplex.
 
+- How about G0/2, connected to PC2? It senses that the PC is using a speed of 1000 Mbps, so it uses the same.
+- Because the speed is 1000 Mbps, it uses full duplex.
 
+- Now how about G0/3, connected to the PC3. It senses the speed of 100 Mbps, but then what about the duplex? The PC is using full duplex, but without autonegotiation, the switch can't sense that.
+
+- So because the speed is 100 Mbps, the switch uses half-duplex.
+
+- This results in a Duplex mismatch = Which will cause collisions to occur. 
+
+- Resulting in poor network performance.
+
+So really we should be using auto-negotiation on all devices in the network. 
+
+**Auto Negotiation**
+
+<img width="923" height="447" alt="image" src="https://github.com/user-attachments/assets/4fa8b0ea-44b0-4d0b-ae0f-3650842d2fe9" />
+
+**Interface Errors**
+
+<img width="711" height="446" alt="image" src="https://github.com/user-attachments/assets/81240eac-09ed-4613-919a-4ba6f36acb5f" />
+
+<img width="683" height="174" alt="image" src="https://github.com/user-attachments/assets/df08e5ed-9949-40e6-acc3-e894c46bf8bf" />
+
+**Runts**: Frames that are smaller than the minimum frame size(64 bytes)
+
+**Giants**: Frames that are larger than the maximum frame size(1518 bytes)
+
+**CRC**: Frames that failed the CRC check(in the Ethernet FCS trailer)
+
+**Frame**: Frames that have an incorrect format(Due to an error)
+
+**Input errors**: Total of various counters, such as the above four. 
+
+**Output errors**: Frames the switch tried to send, but failed due to an error. 
+
+These are the same on a router too. Now we saw them on a switch. 
