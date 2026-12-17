@@ -66,5 +66,58 @@ Let's look at each output field.
 - Next is the **VLAN** field: Used to divide LANs into smaller LANs. As we can see, the default VLAN is 1. The only one that does not show a VLAN of 1 is F0/2, which shows trunk. (The fact that the interface connected to the other switch, SW2, is a trunk interface)
 - Next is the **Duplex** field: Which indicates whether the device is capable of both sending and receiving data at the same time, which is known as full-duplex, or if it's not, which is called half-duplex. Duplex is auto by default on Cisco switches, meaning it will negotiate with the neighboring device and use full-duplex if possible. (Notice that all of the unconnected interfaces have a duplex of auto, and the connected interfaces have a duplex of **a-full**; well, the a stands for auto, and it means that it automatically negotiated a duplex of auto with the neighboring device)
 - Next is the **Speed** field: which is also auto by default. (These are FastEthernet interfaces, so they are capable of speeds up to 100 megabits per second; However, they are also capable of operating at 10 megabits per second). (Auto means they can negotiate with the device they are connected to and use the fastest speed both devices are capable of) This time we see **a-100**, meaning a speed of 100 megabits per second was auto-negotiated with the neighboring device)
-- **Type** field:  These are all RJ-45 interfaces for copper UTP cables, but if they were small form-factor pluggable, or SFP, modules. In this case, we see 10/100 BASE-TX, the 10/100 of course referring to the speeds at which these interfaces can operate.  
+- **Type** field:  These are all RJ-45 interfaces for copper UTP cables, but if they were small form-factor pluggable, or SFP, modules. In this case, we see 10/100 BASE-TX, the 10/100 of course referring to the speeds at which these interfaces can operate.
+
+**Configuring interface speed and duplex**
+
+Auto negotiation works well, so usually we will leave it be, but let's go and manually configure the speed and duplex of an interface, F0/1, which is connected to R1.
+
+- As we can see. Enter interface config mode, and then use the command speed.
+<img width="907" height="254" alt="image" src="https://github.com/user-attachments/assets/d07b8c7c-5d26-4f56-b8ba-75057c240c38" />
+<img width="850" height="347" alt="image" src="https://github.com/user-attachments/assets/d79258e3-8bc9-4a05-8331-f1a8711d4d62" />
+
+We can check the change using the command below:
+
+```
+show interfaces status
+```
+<img width="912" height="360" alt="image" src="https://github.com/user-attachments/assets/4fc0f597-c740-4378-a8e8-ac58d55dd3fc" />
+
+We can see both the configured description and the configured speed and duplex. 
+
+- Notice the duplex is full, rather than "a-full," and the speed is 100 rather than "a-100", because they are not being autonegotiated anymore.
+- Once again, normally you will keep autonegotiation on, but if perhaps there is some problem and it is not working, we should know how to manually configure the speed and duplex of an interface.
+
+**Configure all interfaces at once**
+
+<img width="923" height="262" alt="image" src="https://github.com/user-attachments/assets/ff1e4b61-c62e-41b8-9582-541eb77e8801" />
+
+From global config mode, type 'interface range', and then enter the range like this: f0/5-12. This time, instead of interface config mode, we went to interface range config mode. 
+
+- And we enter a description, and then shut down the interfaces. All at once, we get messages saying the interfaces have changed to administratively down.
+- The interfaces in the range don't all have to be consecutive. For example, if we later want to enter fastethernet 0/5,6,9,10,11, and 12, but leave 7 and 8 shutdown, I can do this: **interface range f0/5 to 6, f0/9 to 12.**
+
+<img width="874" height="452" alt="image" src="https://github.com/user-attachments/assets/89f3e686-455d-4c53-b8a9-36b5c4c052ee" />
+
+F0/7, F0/8 - remain down. 
+
+**Configure Switch interfaces**
+
+<img width="927" height="370" alt="image" src="https://github.com/user-attachments/assets/0152edf7-c95b-4ec9-8de8-7f5e9e2c654c" />
+
+This status is different than the status shown in show ip interface brief. 
+
+Which will now be administratively down, although really they mean the same thing. 
+
+Before looking at autonegotiation, we want to learn full & half duplex.
+
+**Full/Half Duplex**
+
+- Half Duplex: The device cannot send and receive data at the same time. If it is receiving a frame, it must wait before sending the frame.
+
+- Full Duplex: The device can send and receive data at the same time. It does not have to wait.
+
+- Clearly, full duplex is the preferred way to go. In modern networks that use switches, all devices can use full duplex on their interfaces.
+
+**So we may be wondering where half-duplex is used.**
 
